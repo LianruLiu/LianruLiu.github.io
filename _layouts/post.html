@@ -2,8 +2,22 @@
 layout: default
 ---
 
-{% assign word_count = content | strip_html | number_of_words %}
-{% assign reading_time = word_count | divided_by: 200 %}
+{% assign text = content | strip_html | strip_newlines %}
+{% assign char_count = text | remove: " " | size %}
+{% assign word_count = text | number_of_words %}
+{% assign cjk_threshold = word_count | times: 8 %}
+{% if char_count > cjk_threshold %}
+  {% comment %} CJK-dominant: count characters, ~400 chars/min {% endcomment %}
+  {% assign count = char_count %}
+  {% assign count_unit = "字" %}
+  {% assign reading_time = count | plus: 399 | divided_by: 400 %}
+  {% assign time_unit = "分钟" %}
+{% else %}
+  {% assign count = word_count %}
+  {% assign count_unit = "words" %}
+  {% assign reading_time = count | plus: 199 | divided_by: 200 %}
+  {% assign time_unit = "min read" %}
+{% endif %}
 {% if reading_time < 1 %}{% assign reading_time = 1 %}{% endif %}
 
 <article class="article">
@@ -19,7 +33,7 @@ layout: default
         <a href="{{ '/categories/' | relative_url }}#{{ cat | slugify }}" class="category-pill">{{ cat }}</a>
       {% endfor %}
     {% endif %}
-    <span class="meta-extra">· {{ word_count }} words · {{ reading_time }} min read</span>
+    <span class="meta-extra">· {{ count }} {{ count_unit }} · {{ reading_time }} {{ time_unit }}</span>
   </div>
 
   {% if page.tags %}
