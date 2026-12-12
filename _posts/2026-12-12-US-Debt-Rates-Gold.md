@@ -6,7 +6,7 @@ categories: Finance
 tags: [US Debt, Interest Rates, Gold]
 ---
 
-I have been thinking: US stocks, gold, and Bitcoin have all seen sharp, obvious corrections and sell-offs since June 2026. It looks a little like the US government is behind it.
+I have been thinking: gold and Bitcoin have both seen sharp, obvious corrections and sell-offs since June 2026. It looks a little like the US government is behind it.
 
 The core logic, as I see it, is that America is selling these highly liquid assets to raise cash reserves, and using that cash to buy short-term Treasuries, in order to keep the bond market stable.
 
